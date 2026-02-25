@@ -265,11 +265,16 @@ if ($mode === 'million') {
         .game-header { background-color: #84cc16; border-bottom: 6px solid #1e1b4b; }
         .card-border { border: 5px solid #1e1b4b; box-shadow: 8px 8px 0px 0px rgba(30, 27, 75, 0.2); }
     </style>
+<link rel="stylesheet" href="/new_design.css">
 </head>
 <body class="min-h-screen relative">
 
 <!-- Background Grid -->
 <div class="fixed inset-0 z-0 bg-grid-pattern pointer-events-none"></div>
+
+<!-- Animated Background Elements -->
+<div class="animated-bg-element bg-element-1"></div>
+<div class="animated-bg-element bg-element-2"></div>
 
 <?php if ($mode !== 'dashboard' && $mode !== 'streamer_game'): ?>
         <div onclick="window.location.href='index.php'" class="nav-home-btn group">
