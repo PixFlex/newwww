@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>جواهر لوفليجو المعرفية</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <style>
+        :root {
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-purple: #a855f7;
+            --neon-blue: #3b82f6;
+            --dark-navy: #020617; 
+            --accent-green: #10b981;
+        }
+        body { 
+            font-family: 'Cairo', 'Tajawal', sans-serif; 
+            background-color: #020617;
+            background-image: 
+                radial-gradient(circle at 50% 0%, #1e1b4b 0%, transparent 40%),
+                radial-gradient(circle at 0% 50%, #312e81 0%, transparent 25%);
+            color: #f3f4f6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Grid Background Pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+        
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.8));
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.15);
+        }
+        
+        .iframe-container { height: 100vh; width: 100vw; position: fixed; top: 0; left: 0; z-index: 50; background: white; border: none; }
+        
+        .nav-home-btn {
+            position: fixed; top: 20px; right: 20px; z-index: 9999;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            color: white; padding: 10px 20px; border-radius: 16px;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-weight: bold; font-size: 14px;
+            display: flex; align-items: center; gap: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-home-btn:hover { transform: translateY(-2px); border-color: var(--neon-purple); color: var(--neon-purple); }
+
+        /* Custom Inputs */
+        .gaming-input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+        .gaming-input:focus {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        /* Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeInUp 0.5s ease-out forwards; }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .pulse-bg { animation: pulse-glow 3s infinite; }
+
+        .game-header { background-color: #84cc16; border-bottom: 6px solid #1e1b4b; }
+        .card-border { border: 5px solid #1e1b4b; box-shadow: 8px 8px 0px 0px rgba(30, 27, 75, 0.2); }
+        
+        .hidden { display: none !important; }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="min-h-screen relative">
+
+    <!-- Background Grid -->
+    <div class="fixed inset-0 z-0 bg-grid-pattern pointer-events-none"></div>
+
+    <!-- Home Button (Visible on non-dashboard views) -->
+    <div id="nav-home-wrapper" class="hidden">
+        <div onclick="window.location.href='index.html'" class="nav-home-btn group">
+            <span class="material-symbols-outlined text-[20px] group-hover:text-purple-400">home</span> الرئيسية
+        </div>
+    </div>
+
+    <!-- VIEW: DASHBOARD (Main Menu) -->
+    <div id="view-dashboard" class="hidden container mx-auto px-4 max-w-7xl pb-24 relative z-10">
+        <!-- Hero Section -->
+        <section class="relative pt-12 pb-12 md:pt-20 text-center z-10 px-4">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[100px] pulse-bg pointer-events-none"></div>
+            
+            <h1 class="relative text-5xl md:text-7xl font-black text-white mb-4 tracking-tight">
+                جواهر <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">المعرفة</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light">
+                المنصة الأولى لصناعة المسابقات التفاعلية والبث المباشر. ارفع مستوى التحدي مع ألعاب ثقافية احترافية.
+            </p>
+        </section>
+
+        <!-- Streamer Mode Card -->
+        <div class="mb-16 animate-fade-up">
+            <a href="index.html?mode=streamer_setup" class="block group relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+                <div class="relative bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 overflow-hidden hover:border-purple-500/50 transition duration-300">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="text-center md:text-right flex-1">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300 text-sm font-bold mb-4">
+                                <span class="relative flex h-2 w-2">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+                                </span>
+                                مخصص للبثوث المباشرة
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">مسابقة البث المباشر</h2>
+                            <p class="text-gray-400 text-lg mb-6">أنشئ غرفة تحكم متكاملة، أدر الفرق، واعرض الأسئلة بشاشة احترافية لجمهورك.</p>
+                            <span class="inline-block bg-white text-gray-900 px-8 py-3 rounded-xl font-bold hover:bg-purple-50 transition shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                                بدء الإعداد الآن
+                            </span>
+                        </div>
+                        <div class="md:w-1/3 flex justify-center">
+                            <span class="material-symbols-outlined text-9xl text-gray-700/50 group-hover:text-purple-500/80 transition duration-500 transform group-hover:scale-110 rotate-12">podcasts</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Solo Games -->
+        <div class="mb-16">
+            <div class="flex items-center gap-3 mb-8 px-2">
+                <span class="material-symbols-outlined text-3xl text-pink-500">sports_esports</span>
+                <h3 class="text-2xl font-bold text-white">الألعاب الفردية</h3>
+            </div>
+            <div id="dashboard-solo-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- JS Will Populate This -->
+            </div>
+        </div>
+
+        <!-- Tools -->
+        <div>
+            <div class="flex items-center gap-3 mb-8 px-2">
+                <span class="material-symbols-outlined text-3xl text-blue-500">widgets</span>
+                <h3 class="text-2xl font-bold text-white">أدوات إضافية</h3>
+            </div>
+            <div id="dashboard-tools-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- JS Will Populate This -->
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: STREAMER SETUP -->
+    <div id="view-streamer-setup" class="hidden min-h-screen flex items-center justify-center p-4 py-20 relative z-10">
+        <div class="absolute top-20 left-10 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl"></div>
+
+        <div class="glass-panel rounded-[40px] p-8 md:p-12 max-w-4xl w-full animate-fade-up border border-white/10 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500"></div>
+
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gray-800/80 mb-6 border border-white/10 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
+                    <span class="material-symbols-outlined text-5xl text-purple-400">settings_input_antenna</span>
+                </div>
+                <h2 class="text-4xl font-black text-white tracking-tight">إعداد غرفة التحكم</h2>
+                <p class="text-gray-400 mt-2">قم بتجهيز الفرق وقواعد اللعبة قبل الانطلاق</p>
+            </div>
+            
+            <div class="grid md:grid-cols-12 gap-10">
+                <!-- Section 1: Teams Input -->
+                <div class="md:col-span-7 space-y-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-gray-300 font-bold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-purple-400">groups</span>
+                            الفرق المتنافسة
+                        </label>
+                        <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-500">الحد الأدنى 1</span>
+                    </div>
+
+                    <div id="teamsList" class="space-y-4 max-h-[300px] overflow-y-auto custom-scrollbar p-1">
+                        <div class="relative group animate-pop">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 material-symbols-outlined">badge</span>
+                            <input type="text" placeholder="اسم الفريق الأول" class="gaming-input w-full py-4 pr-12 pl-4 rounded-xl text-white outline-none font-semibold placeholder-gray-600">
+                        </div>
+                        <div class="relative group animate-pop">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 material-symbols-outlined">badge</span>
+                            <input type="text" placeholder="اسم الفريق الثاني" class="gaming-input w-full py-4 pr-12 pl-4 rounded-xl text-white outline-none font-semibold placeholder-gray-600">
+                        </div>
+                    </div>
+                    
+                    <button onclick="addTeamField()" class="w-full py-3 border-2 border-dashed border-gray-700 hover:border-purple-500/50 rounded-xl text-gray-400 hover:text-purple-300 font-bold transition flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">add</span> إضافة فريق جديد
+                    </button>
+                </div>
+
+                <!-- Section 2: Game Rules -->
+                <div class="md:col-span-5 space-y-8 bg-gray-900/40 p-6 rounded-2xl border border-white/5">
+                     <!-- Question Count -->
+                     <div>
+                        <div class="flex justify-between text-sm font-bold mb-4">
+                            <span class="text-gray-300 flex items-center gap-2"><span class="material-symbols-outlined text-blue-400 text-sm">grid_view</span> عدد الأسئلة</span>
+                            <span id="qCountDisplay" class="text-blue-400 bg-blue-400/10 px-2 rounded">20</span>
+                        </div>
+                        <input type="range" id="qCountInput" min="4" max="50" value="20" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-blue-500" oninput="document.getElementById('qCountDisplay').innerText = this.value">
+                        <div class="flex justify-between text-[10px] text-gray-600 mt-1"><span>4</span><span>50</span></div>
+                    </div>
+
+                    <!-- Timer Default -->
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-4">
+                            <span class="text-gray-300 flex items-center gap-2"><span class="material-symbols-outlined text-red-400 text-sm">timer</span> وقت الإجابة</span>
+                            <span id="timerDisplay" class="text-red-400 bg-red-400/10 px-2 rounded">15 ثانية</span>
+                        </div>
+                        <input type="range" id="timerInput" min="5" max="60" step="5" value="15" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-red-500" oninput="document.getElementById('timerDisplay').innerText = this.value + ' ثانية'">
+                         <div class="flex justify-between text-[10px] text-gray-600 mt-1"><span>5</span><span>60</span></div>
+                    </div>
+
+                    <!-- Game Mode (Turn vs Fast) -->
+                    <div>
+                        <label class="block text-gray-300 text-sm font-bold mb-3">نظام الأدوار</label>
+                        <div class="grid grid-cols-2 gap-3">
+                             <label class="cursor-pointer relative">
+                                <input type="radio" name="gameStyle" value="fastest" checked class="peer hidden">
+                                <div class="py-3 px-2 rounded-xl border border-gray-600 text-center text-xs font-bold text-gray-400 peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-500 transition hover:bg-gray-800">
+                                    الأسرع إجابة
+                                </div>
+                            </label>
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="gameStyle" value="turn" class="peer hidden">
+                                <div class="py-3 px-2 rounded-xl border border-gray-600 text-center text-xs font-bold text-gray-400 peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-500 transition hover:bg-gray-800">
+                                    نظام الأدوار
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Selection Mode (Manual vs Pre-made) -->
+                    <div>
+                        <label class="block text-gray-300 text-sm font-bold mb-3">نظام اختيار الأسئلة</label>
+                        <div class="grid grid-cols-2 gap-3">
+                             <label class="cursor-pointer relative" onclick="toggleGridConfig(false)">
+                                <input type="radio" name="selectionMode" value="manual" checked class="peer hidden">
+                                <div class="py-3 px-2 rounded-xl border border-gray-600 text-center text-xs font-bold text-gray-400 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-500 transition hover:bg-gray-800">
+                                    اختيار مباشر (يدوي)
+                                </div>
+                            </label>
+                            <label class="cursor-pointer relative" onclick="toggleGridConfig(true)">
+                                <input type="radio" name="selectionMode" value="premade" class="peer hidden">
+                                <div class="py-3 px-2 rounded-xl border border-gray-600 text-center text-xs font-bold text-gray-400 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-500 transition hover:bg-gray-800">
+                                    تجهيز المجالات مسبقاً
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <!-- Grid Config Button -->
+                        <div id="gridConfigBtnArea" class="hidden mt-3">
+                            <button onclick="openBulkSetupModal()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-xl transition flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-sm">checklist</span> اختر مجالات المسابقة
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col-reverse md:flex-row gap-4 mt-12 pt-8 border-t border-gray-700/50">
+                <button onclick="window.location.href='index.html'" class="md:w-1/3 py-4 rounded-xl text-gray-400 font-bold hover:text-white hover:bg-gray-800 transition">
+                    إلغاء والعودة
+                </button>
+                <button onclick="startStreamGame()" class="md:w-2/3 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-lg font-bold hover:shadow-[0_0_30px_rgba(147,51,234,0.4)] hover:scale-[1.02] transition transform flex items-center justify-center gap-3">
+                    <span class="material-symbols-outlined">rocket_launch</span>
+                    إطلاق المسابقة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: STREAMER GAME -->
+    <div id="view-streamer-game" class="hidden h-screen flex flex-col overflow-hidden bg-gray-100 text-gray-900 relative">
+        <!-- Privacy Curtain -->
+        <div id="privacyCurtain" class="hidden fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center text-white">
+            <span class="material-symbols-outlined text-9xl text-gray-600 mb-6">visibility_off</span>
+            <h1 class="text-5xl font-bold mb-4">البث محجوب مؤقتاً</h1>
+            <p class="text-xl text-gray-400 mb-8">يتم عرض معلومات سرية (رابط المشاهدة)</p>
+            <button onclick="togglePrivacyCurtain()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-12 rounded-full text-xl transition shadow-lg">استئناف البث</button>
+        </div>
+
+        <!-- Roulette Overlay -->
+        <div id="rouletteOverlay" class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center hidden">
+            <h2 class="text-4xl font-bold text-white mb-8 animate-fade-up">من سيبدأ؟</h2>
+            <div id="rouletteBox" class="w-80 h-40 bg-white/5 border border-white/20 rounded-2xl overflow-hidden relative flex items-center justify-center shadow-2xl shadow-purple-900/50">
+                <div id="rouletteSpinner" class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 p-4 text-center">???</div>
+            </div>
+            <button onclick="spinRoulette()" id="spinBtn" class="mt-12 px-12 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full text-2xl font-bold text-white shadow-lg hover:scale-105 transition">تدوير الروليت</button>
+            <button onclick="closeRoulette()" id="startBtn" class="hidden mt-12 px-12 py-4 bg-green-600 hover:bg-green-500 rounded-full text-2xl font-bold text-white shadow-lg hover:scale-105 transition animate-bounce">بدء المسابقة</button>
+        </div>
+
+        <!-- Scoring Modal -->
+        <div id="scoringModal" class="fixed inset-0 z-[58] bg-black/80 flex items-center justify-center hidden backdrop-blur-sm">
+             <div class="bg-white p-8 rounded-[30px] max-w-md w-full text-center border-4 border-[#1e1b4b] shadow-2xl animate-pop">
+                 <h3 class="text-2xl font-black text-[#1e1b4b] mb-6">من أجاب بشكل صحيح؟</h3>
+                 <div id="scoringTeamsList" class="grid grid-cols-2 gap-3 mb-6"></div>
+                 <button onclick="noWinner()" class="w-full py-3 rounded-xl bg-red-100 text-red-600 font-bold hover:bg-red-200 transition">لا أحد / إجابة خاطئة</button>
+             </div>
+        </div>
+
+        <!-- Header -->
+        <header class="game-header p-2 flex justify-between items-center shadow-lg relative z-20 rounded-b-[20px] mx-2 mt-2">
+            <div class="flex items-center gap-2">
+                <button onclick="if(confirm('خروج؟')) window.location.href='index.html?mode=streamer_setup'" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-1.5 px-4 rounded-full flex items-center gap-1 border-b-4 border-orange-700 active:border-b-0 active:translate-y-1 transition text-sm"><span class="material-symbols-outlined text-sm">logout</span> <span class="hidden md:inline">الخروج</span></button>
+                <button onclick="finishTurn(false)" class="bg-[#ef4444] hover:bg-red-600 text-white font-bold py-1.5 px-4 rounded-full flex items-center gap-1 border-b-4 border-red-800 active:border-b-0 active:translate-y-1 transition text-sm"><span class="material-symbols-outlined text-sm">close</span> <span class="hidden md:inline">إنهاء</span></button>
+                <button onclick="showGrid()" class="bg-white hover:bg-gray-100 text-[#1e1b4b] font-bold py-1.5 px-4 rounded-full flex items-center gap-1 border-b-4 border-gray-300 active:border-b-0 active:translate-y-1 transition text-sm"><span class="material-symbols-outlined text-sm">grid_view</span> <span class="hidden md:inline">اللوحة</span></button>
+            </div>
+             <div class="hidden md:block" id="manualCatBtnDesktop">
+                 <button onclick="toggleCategoryModal()" class="bg-white/20 hover:bg-white/30 text-[#1e1b4b] font-bold py-2 px-6 rounded-full transition flex items-center gap-2 border border-[#1e1b4b]/20"><span class="material-symbols-outlined">category</span> <span id="currentCatLabelDisplay">تغيير الفئة</span></button>
+            </div>
+            <div class="hidden md:block hidden" id="premadeIndicator"><span class="bg-purple-900/10 text-purple-900 font-bold py-2 px-4 rounded-full border border-purple-900/20">نظام المجالات المجهزة</span></div>
+            <div class="flex items-center gap-2" id="manualCatBtnMobile"><button onclick="toggleCategoryModal()" class="md:hidden bg-white/20 p-2 rounded-full text-[#1e1b4b] hover:bg-white/40 transition border border-[#1e1b4b]/20"><span class="material-symbols-outlined">category</span></button></div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="flex flex-col lg:flex-row flex-1 overflow-hidden relative p-4 gap-4">
+            <main class="flex-1 flex flex-col relative h-full">
+                <div id="gridContainer" class="absolute inset-0 z-10 flex flex-col overflow-y-auto custom-scrollbar bg-white rounded-3xl border-4 border-[#1e1b4b] p-6 shadow-xl"><div id="questionsGrid" class="grid grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 pt-4"></div></div>
+                <div id="gameMainView" class="hidden absolute inset-0 z-20 flex items-center justify-center p-2 lg:p-8">
+                    <div class="w-full max-w-2xl bg-white card-border rounded-[40px] relative flex flex-col min-h-[400px] lg:min-h-[500px]">
+                        <div class="absolute -top-6 left-0 right-0 flex justify-center items-center gap-4 px-8 z-30">
+                            <div class="bg-[#ef4444] text-white rounded-2xl flex items-center h-12 px-2 border-[3px] border-[#1e1b4b] shadow-lg gap-2 min-w-[140px] justify-between transition-colors duration-300" id="timerBox">
+                                <button onclick="resetTimer()" class="p-1 hover:bg-white/20 rounded-full"><span class="material-symbols-outlined text-lg">refresh</span></button>
+                                <span id="mainTimerDisplay" class="font-mono text-2xl font-bold">00:00</span>
+                                <button onclick="toggleTimer()" class="p-1 hover:bg-white/20 rounded-full"><span class="material-symbols-outlined text-lg">pause</span></button>
+                            </div>
+                            <div class="flex-1"></div>
+                            <div class="bg-[#1e1b4b] text-white rounded-2xl flex items-center justify-center h-12 px-6 border-[3px] border-[#1e1b4b] shadow-lg min-w-[120px]"><span id="qPointsDisplay" class="font-bold text-xl">10 نقطة</span></div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center justify-center p-8 text-center mt-6 mb-6">
+                            <h2 id="mainQText" class="text-3xl md:text-5xl font-black text-[#1e1b4b] leading-tight animate-pop">جاري تحميل السؤال...</h2>
+                            <div id="mainAText" class="hidden mt-6 text-2xl md:text-4xl font-bold text-green-600 bg-green-50 px-6 py-3 rounded-xl border border-green-200">الإجابة هنا</div>
+                        </div>
+                        <div class="absolute -bottom-6 left-0 right-0 flex justify-between px-4 md:px-12 z-30 gap-4">
+                             <div id="qContextBadge" class="bg-[#1e1b4b] text-white text-lg font-bold py-3 px-6 rounded-2xl border-[3px] border-[#1e1b4b] shadow-lg flex-1 md:flex-none flex items-center justify-center gap-2"><span class="material-symbols-outlined text-yellow-400">info</span><span id="contextText">...</span></div>
+                             <button onclick="revealQ()" class="bg-[#84cc16] text-white text-lg font-bold py-3 px-8 rounded-2xl border-[3px] border-[#1e1b4b] shadow-lg hover:translate-y-1 transition flex-1 md:flex-none">الإجابة</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <aside class="h-48 lg:h-full w-full lg:w-80 flex flex-col gap-4 shrink-0">
+                <div class="hidden lg:flex justify-end items-center gap-2"><span class="text-sm font-bold text-gray-500">الدور:</span><div id="turnBadge" class="bg-[#1e1b4b] text-white px-3 py-1 rounded text-xs font-mono">---</div></div>
+                <div id="teamsContainer" class="flex-1 flex flex-row lg:flex-col gap-3 overflow-x-auto lg:overflow-y-auto custom-scrollbar p-1"></div>
+                 <div class="mt-auto pt-1 pb-1"><button onclick="openViewerModal()" class="w-full bg-[#1e1b4b] text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition flex items-center justify-center gap-2 shadow-lg border-t border-gray-700"><span class="material-symbols-outlined text-yellow-400">link</span> رابط المشاهدة</button></div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- VIEW: SOLO GAMES (Q, True/False, etc) -->
+    <div id="view-solo-game" class="hidden min-h-screen bg-white text-gray-800 pt-20">
+        <div class="container mx-auto p-4 max-w-2xl text-center">
+            <h1 class="text-3xl font-bold mb-6 text-gray-800">المسابقة</h1>
+            <div id="solo-controls" class="mb-6"></div> <!-- Buttons generated here -->
+            
+            <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 min-h-[200px] flex flex-col justify-center">
+                <div id="q-txt" class="text-2xl font-bold mb-4 text-gray-800">...</div>
+                <div id="a-txt" class="text-2xl font-bold text-green-600 hidden bg-green-50 p-3 rounded-lg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW: MILLION -->
+    <div id="view-million" class="hidden min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-900 to-blue-700 text-white p-4">
+        <div id="million-quiz-text" class="text-2xl font-bold mb-8 text-center bg-white/10 p-6 rounded-xl w-full max-w-2xl border border-white/20">اضغط سؤال جديد</div>
+        <div class="grid grid-cols-2 gap-4 w-full max-w-2xl">
+            <button id="mc1" class="million-btn bg-blue-800 hover:bg-blue-600 p-4 rounded-xl font-bold border border-blue-400/30 transition"></button>
+            <button id="mc2" class="million-btn bg-blue-800 hover:bg-blue-600 p-4 rounded-xl font-bold border border-blue-400/30 transition"></button>
+            <button id="mc3" class="million-btn bg-blue-800 hover:bg-blue-600 p-4 rounded-xl font-bold border border-blue-400/30 transition"></button>
+            <button id="mc4" class="million-btn bg-blue-800 hover:bg-blue-600 p-4 rounded-xl font-bold border border-blue-400/30 transition"></button>
+        </div>
+        <button onclick="newMillionQuiz()" class="mt-8 bg-yellow-500 hover:bg-yellow-600 text-black px-8 py-2 rounded-full font-bold">بدء / جديد</button>
+    </div>
+
+    <!-- VIEW: IFRAME -->
+    <iframe id="view-iframe" src="" class="hidden iframe-container"></iframe>
+
+    <!-- SHARED MODALS -->
+    <!-- Bulk Setup Modal -->
+    <div id="bulkSetupModal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-gray-700 rounded-3xl p-6 w-full max-w-5xl h-[85vh] flex flex-col relative">
+             <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-emerald-500">playlist_add</span> تحديد مجالات المسابقة
+                </h3>
+                <button onclick="$('#bulkSetupModal').addClass('hidden')" class="bg-gray-800 hover:bg-red-500 text-white p-2 rounded-full transition"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            
+            <p class="text-gray-400 mb-4 text-sm">اضغط على المجالات التي تريد إضافتها. سيتم توزيع هذه المجالات عشوائياً على أرقام الأسئلة.</p>
+
+            <div class="flex flex-1 gap-6 overflow-hidden">
+                <div class="w-1/2 flex flex-col gap-3">
+                     <h4 class="text-white font-bold mb-2">القائمة الرئيسية</h4>
+                     <div id="bulkCategoriesList" class="flex-1 overflow-y-auto custom-scrollbar bg-gray-800/50 rounded-2xl p-3 border border-gray-700 space-y-2">
+                        <!-- Filled by JS -->
+                     </div>
+                </div>
+
+                <div class="w-1/2 flex flex-col gap-3">
+                    <div id="bulkSubArea" class="hidden bg-gray-800/80 p-3 rounded-xl border border-gray-600">
+                        <div class="flex justify-between items-center mb-2">
+                             <h4 id="bulkSubTitle" class="text-emerald-400 font-bold">...</h4>
+                             <button onclick="addToBulkPool(currentBulkKey, currentBulkLabel, 'random')" class="px-3 py-1 bg-purple-600 hover:bg-purple-500 rounded-lg text-xs font-bold text-white">إضافة عشوائي</button>
+                        </div>
+                        <div id="bulkSubOptions" class="grid grid-cols-3 gap-2 max-h-[150px] overflow-y-auto custom-scrollbar"></div>
+                    </div>
+
+                    <h4 class="text-white font-bold mt-2 flex justify-between">
+                        <span>المجالات المختارة</span>
+                        <span id="poolCountBadge" class="bg-blue-600 text-white px-2 rounded-full text-xs flex items-center">0</span>
+                    </h4>
+                    <div id="bulkPoolList" class="flex-1 overflow-y-auto custom-scrollbar bg-gray-800/30 rounded-2xl p-3 border border-gray-700 space-y-2">
+                        <div class="text-gray-500 text-center py-10 text-sm">لم يتم اختيار أي مجال بعد</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-gray-700 flex justify-end">
+                <button onclick="$('#bulkSetupModal').addClass('hidden')" class="px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl">حفظ وإغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Viewer Link Modal -->
+    <div id="viewerLinkModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-gray-700 rounded-3xl p-8 max-w-lg w-full text-center relative shadow-2xl animate-pop">
+            <button onclick="$('#viewerLinkModal').addClass('hidden')" class="absolute top-4 left-4 text-gray-400 hover:text-white transition"><span class="material-symbols-outlined text-3xl">close</span></button>
+            <span class="material-symbols-outlined text-6xl text-red-500 mb-4 bg-red-500/10 p-4 rounded-full">lock</span>
+            <h2 class="text-3xl font-black text-white mb-2">رابط سري للغاية!</h2>
+            <p class="text-red-400 font-bold mb-6 text-lg border-b border-gray-700 pb-4">⚠️ هذا الرابط يعرض الإجابة الصحيحة.<br>لا تفتحه أمام الجمهور أو في البث المباشر.</p>
+            <div class="space-y-4">
+                <p class="text-gray-300 text-sm">انسخ الرابط وافتحه في هاتف آخر أو متصفح مخفي:</p>
+                <div class="flex gap-2"><input type="text" id="viewerUrlInput" readonly class="flex-1 bg-black/50 border border-gray-600 text-gray-300 text-sm rounded-lg p-3 outline-none" value="..."><button onclick="copyLink()" id="copyBtn" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 rounded-lg transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">content_copy</span> نسخ</button></div>
+                <div class="pt-4 border-t border-gray-700 mt-4"><button onclick="togglePrivacyCurtain()" class="w-full mb-3 py-3 rounded-xl bg-gray-800 hover:bg-black text-white font-bold flex items-center justify-center gap-2 border border-gray-600"><span class="material-symbols-outlined">visibility_off</span> حجب البث (الشاشة السوداء)</button><button id="showQrBtn" onclick="showQRCode()" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg"><span class="material-symbols-outlined">qr_code_2</span> إظهار QR Code</button><div id="qrCodeContainer" class="hidden flex-col items-center justify-center mt-4 bg-white p-4 rounded-xl mx-auto w-fit"><div id="qrcode"></div><p class="text-black text-xs font-bold mt-2">امسح الكود بجوالك</p></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-lg animate-pop border-4 border-[#1e1b4b]">
+            <div class="flex justify-between items-center mb-4 border-b border-gray-200 pb-2"><h3 class="text-xl font-black text-[#1e1b4b]">اختر نوع المسابقة</h3><button onclick="toggleCategoryModal()" class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center hover:bg-red-200"><span class="material-symbols-outlined">close</span></button></div>
+            <div id="categoryModalGrid" class="grid grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto custom-scrollbar p-1">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SubCategory Modal -->
+    <div id="subCategoryModal" class="hidden fixed inset-0 z-[52] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-lg animate-pop border-4 border-[#1e1b4b]">
+            <div class="flex justify-between items-center mb-4"><h3 class="text-xl font-black text-[#1e1b4b]">اختر الحرف / التصنيف</h3><button onclick="$('#subCategoryModal').addClass('hidden')" class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center hover:bg-red-200"><span class="material-symbols-outlined">close</span></button></div>
+            <button onclick="confirmSubCategory('random')" class="w-full mb-4 p-3 rounded-xl bg-purple-600 text-white font-bold hover:bg-purple-700 transition shadow-lg flex items-center justify-center gap-2"><span class="material-symbols-outlined">shuffle</span> عشوائي / متنوع</button>
+            <div id="subModalLetters" class="grid grid-cols-6 gap-2"></div>
+            <div id="subModalCategories" class="grid grid-cols-2 gap-2 hidden"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
