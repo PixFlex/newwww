@@ -113,6 +113,67 @@
             50% { opacity: 0.8; transform: scale(1.05); }
         }
         .pulse-bg { animation: pulse-glow 3s infinite; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+        
+        @keyframes slideInUp {
+            from { transform: translate3d(0, 50px, 0); opacity: 0; }
+            to { transform: translate3d(0, 0, 0); opacity: 1; }
+        }
+        .slide-in-up { animation: slideInUp 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+        
+        @keyframes slideInLeft {
+            from { transform: translate3d(-50px, 0, 0); opacity: 0; }
+            to { transform: translate3d(0, 0, 0); opacity: 1; }
+        }
+        .slide-in-left { animation: slideInLeft 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+        
+        @keyframes slideInRight {
+            from { transform: translate3d(50px, 0, 0); opacity: 0; }
+            to { transform: translate3d(0, 0, 0); opacity: 1; }
+        }
+        .slide-in-right { animation: slideInRight 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .scale-in { animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        .shimmer-bg { 
+            background: linear-gradient(to right, #1e293b 0%, #334155 50%, #1e293b 100%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(168, 85, 247, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.6); }
+        }
+        .glow-effect { animation: glow 2s infinite alternate; }
+        
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000); transform: translate3d(0,0,0); }
+            40%, 43% { animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060); transform: translate3d(0, -8px, 0); }
+            70% { animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060); transform: translate3d(0, -4px, 0); }
+            90% { transform: translate3d(0, -2px, 0); }
+        }
+        .bounce { animation: bounce 1.5s infinite; }
+        
+        .transition-all { transition: all 0.3s ease; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
 
         .game-header { background-color: #84cc16; border-bottom: 6px solid #1e1b4b; }
         .card-border { border: 5px solid #1e1b4b; box-shadow: 8px 8px 0px 0px rgba(30, 27, 75, 0.2); }
@@ -148,10 +209,10 @@
         </section>
 
         <!-- Streamer Mode Card -->
-        <div class="mb-16 animate-fade-up">
-            <a href="index.html?mode=streamer_setup" class="block group relative">
+        <div class="mb-16 animate-fade-up floating">
+            <a href="index.html?mode=streamer_setup" class="block group relative scale-in slide-in-up transition-all">
                 <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
-                <div class="relative bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 overflow-hidden hover:border-purple-500/50 transition duration-300">
+                <div class="relative bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 overflow-hidden hover:border-purple-500/50 transition-all duration-300 glow-effect">
                     <div class="flex flex-col md:flex-row items-center justify-between gap-8">
                         <div class="text-center md:text-right flex-1">
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-300 text-sm font-bold mb-4">
@@ -161,15 +222,21 @@
                                 </span>
                                 مخصص للبثوث المباشرة
                             </div>
-                            <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">مسابقة البث المباشر</h2>
-                            <p class="text-gray-400 text-lg mb-6">أنشئ غرفة تحكم متكاملة، أدر الفرق، واعرض الأسئلة بشاشة احترافية لجمهورك.</p>
-                            <span class="inline-block bg-white text-gray-900 px-8 py-3 rounded-xl font-bold hover:bg-purple-50 transition shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                            <h2 class="text-3xl md:text-4xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-pink-500 transition-all">مسابقة البث المباشر</h2>
+                            <p class="text-gray-400 text-lg mb-6 group-hover:text-gray-300 transition">أنشئ غرفة تحكم متكاملة، أدر الفرق، واعرض الأسئلة بشاشة احترافية لجمهورك.</p>
+                            <span class="inline-block bg-white text-gray-900 px-8 py-3 rounded-xl font-bold hover:bg-gradient-to-r hover:from-purple-500 hover:to-pink-500 hover:text-white transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] transform hover:scale-105 hover:-translate-y-1">
                                 بدء الإعداد الآن
                             </span>
                         </div>
                         <div class="md:w-1/3 flex justify-center">
-                            <span class="material-symbols-outlined text-9xl text-gray-700/50 group-hover:text-purple-500/80 transition duration-500 transform group-hover:scale-110 rotate-12">podcasts</span>
+                            <span class="material-symbols-outlined text-9xl text-gray-700/50 group-hover:text-purple-500/80 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 transform bouncing">podcasts</span>
                         </div>
+                    </div>
+                    <div class="absolute inset-0 rounded-3xl overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-0 group-hover:opacity-100 transition-all"></div>
+                        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-0 group-hover:opacity-100 transition-all delay-200"></div>
+                        <div class="absolute top-1/2 left-0 w-1 h-full bg-gradient-to-b from-transparent via-blue-400 to-transparent opacity-0 group-hover:opacity-100 transition-all delay-300"></div>
+                        <div class="absolute top-1/2 right-0 w-1 h-full bg-gradient-to-b from-transparent via-purple-400 to-transparent opacity-0 group-hover:opacity-100 transition-all delay-300"></div>
                     </div>
                 </div>
             </a>

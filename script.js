@@ -106,14 +106,18 @@ function initDashboard() {
         let link = `?mode=${item.mode}`;
         if (item.table) link += `&table=${item.table}`;
         soloGrid.append(`
-            <a href="index.html${link}" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center group relative overflow-hidden">
+            <a href="index.html${link}" class="glass-card rounded-2xl p-5 flex flex-col items-center text-center group relative overflow-hidden scale-in slide-in-up transition-all">
                 <div class="absolute inset-0 bg-gradient-to-br ${item.bg} opacity-0 group-hover:opacity-100 transition duration-500"></div>
                 <div class="relative z-10">
-                    <div class="w-14 h-14 rounded-full bg-gray-800/50 flex items-center justify-center mb-3 mx-auto border border-white/5 group-hover:border-white/20 transition">
+                    <div class="w-14 h-14 rounded-full bg-gray-800/50 flex items-center justify-center mb-3 mx-auto border border-white/5 group-hover:border-white/20 transition-all group-hover:scale-110 group-hover:rotate-12">
                         <span class="material-symbols-outlined text-3xl ${item.color}">${item.icon}</span>
                     </div>
-                    <h4 class="text-lg font-bold text-gray-100 mb-1">${item.title}</h4>
+                    <h4 class="text-lg font-bold text-gray-100 mb-1 group-hover:text-white transition">${item.title}</h4>
                     <p class="text-xs text-gray-500 group-hover:text-gray-300 transition">${item.desc}</p>
+                </div>
+                <div class="absolute inset-0 rounded-2xl overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-0 group-hover:opacity-100 transition-all"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-0 group-hover:opacity-100 transition-all delay-200"></div>
                 </div>
             </a>
         `);
@@ -123,9 +127,13 @@ function initDashboard() {
     tools.forEach(item => {
         let link = `?mode=${item.mode}&url=${encodeURIComponent(item.url)}`;
         toolsGrid.append(`
-            <a href="index.html${link}" class="bg-gray-800/40 hover:bg-gray-800/80 border border-white/5 hover:border-blue-500/30 rounded-xl p-4 flex items-center gap-3 transition group">
-                <span class="material-symbols-outlined text-gray-400 group-hover:text-blue-400">${item.icon}</span>
-                <span class="font-semibold text-gray-300 group-hover:text-white text-sm">${item.title}</span>
+            <a href="index.html${link}" class="bg-gray-800/40 hover:bg-gray-800/80 border border-white/5 hover:border-blue-500/30 rounded-xl p-4 flex items-center gap-3 transition group scale-in slide-in-up">
+                <span class="material-symbols-outlined text-gray-400 group-hover:text-blue-400 transition-transform group-hover:scale-125 group-hover:rotate-12">${item.icon}</span>
+                <span class="font-semibold text-gray-300 group-hover:text-white text-sm transition">${item.title}</span>
+                <div class="absolute inset-0 rounded-xl overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-0 group-hover:opacity-100 transition-all"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-0 group-hover:opacity-100 transition-all delay-300"></div>
+                </div>
             </a>
         `);
     });
